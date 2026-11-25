@@ -1,0 +1,214 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Design tokens. Brand values come from docs/PRODUCT-SPEC.md.
+ * shadcn/ui semantic tokens are mapped onto them for light and dark mode.
+ */
+:root {
+  --electric-yellow: #ffcb05;
+  --trainer-blue: #2457a7;
+  --adventure-red: #c62828;
+  --deep-navy: #17264a;
+  --cloud-white: #ffffff;
+  --warm-background: #fff9e6;
+  --leaf-green: #256d3b;
+
+  --background: var(--warm-background);
+  --foreground: var(--deep-navy);
+  --card: var(--cloud-white);
+  --card-foreground: var(--deep-navy);
+  --popover: var(--cloud-white);
+  --popover-foreground: var(--deep-navy);
+  --primary: var(--trainer-blue);
+  --primary-foreground: #ffffff;
+  --secondary: var(--electric-yellow);
+  --secondary-foreground: var(--deep-navy);
+  --muted: #f4ecd2;
+  --muted-foreground: #45507a;
+  --accent: #fde68a;
+  --accent-foreground: var(--deep-navy);
+  --destructive: var(--adventure-red);
+  --destructive-foreground: #ffffff;
+  --success: var(--leaf-green);
+  --success-soft: #e3f3e6;
+  --danger-soft: #fdeaea;
+  --info-soft: #e6eefb;
+  --hero: var(--electric-yellow);
+  --hero-foreground: var(--deep-navy);
+  --nav: var(--trainer-blue);
+  --nav-foreground: #ffffff;
+  --border: #e2d6b0;
+  --outline: var(--deep-navy);
+  --input: #cfc3a0;
+  --ring: var(--trainer-blue);
+  --radius: 1rem;
+  --mat: #e9f1ff;
+  --mat-rival: #fff1f1;
+}
+
+.dark {
+  --background: #0d1730;
+  --foreground: #f6f2e4;
+  --card: #17264a;
+  --card-foreground: #f6f2e4;
+  --popover: #17264a;
+  --popover-foreground: #f6f2e4;
+  --primary: #3f74cf;
+  --primary-foreground: #ffffff;
+  --secondary: var(--electric-yellow);
+  --secondary-foreground: var(--deep-navy);
+  --muted: #1d2f5a;
+  --muted-foreground: #c7cfe4;
+  --accent: #2a3d6e;
+  --accent-foreground: #f6f2e4;
+  --destructive: #e05a57;
+  --destructive-foreground: #0d1730;
+  --success: #6fcf8a;
+  --success-soft: #133524;
+  --danger-soft: #3a1a22;
+  --info-soft: #1b2d57;
+  --hero: #1d2f5a;
+  --hero-foreground: #f6f2e4;
+  --nav: #0a1226;
+  --nav-foreground: #ffffff;
+  --border: #2f4373;
+  --outline: #9fb3e0;
+  --input: #3a4f82;
+  --ring: var(--electric-yellow);
+  --mat: #142650;
+  --mat-rival: #2b1a2e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-danger-soft: var(--danger-soft);
+  --color-info-soft: var(--info-soft);
+  --color-hero: var(--hero);
+  --color-hero-foreground: var(--hero-foreground);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-border: var(--border);
+  --color-outline: var(--outline);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-mat: var(--mat);
+  --color-mat-rival: var(--mat-rival);
+  --color-yellow: var(--electric-yellow);
+  --color-blue: var(--trainer-blue);
+  --color-red: var(--adventure-red);
+  --color-navy: var(--deep-navy);
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --font-sans: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 1.125rem; /* 18px minimum body copy */
+    line-height: 1.6;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+}
+
+@keyframes pop-in {
+  from {
+    transform: scale(0.92);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-6px) rotate(var(--tilt, 0deg));
+  }
+}
+.animate-pop {
+  animation: pop-in 220ms ease-out both;
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Respect the device setting, and the app's own "less motion" switch. Neither can force motion on. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+[data-reduce-motion="true"] *,
+[data-reduce-motion="true"] *::before,
+[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 12pt;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
+.print-only {
+  display: none;
+}
